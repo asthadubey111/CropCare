@@ -1,0 +1,30 @@
+# Keep `gcloud builds submit` uploads small. The Docker build context is
+# further filtered by .dockerignore.
+.git
+.github
+node_modules
+**/node_modules
+dist
+**/dist
+coverage
+**/coverage
+.data
+**/.data
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+service-account*.json
+.vscode
+.idea
+
+# Packaged apps, native shells and generated icons stay out of Cloud Build uploads
+desktop/release
+desktop/dist
+desktop/build
+android
+setup
+assets
+resources
+scripts

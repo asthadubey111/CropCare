@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CropCare Insight">
+  <rect width="64" height="64" rx="16" fill="#14372a" />
+  <path
+    d="M20 44c0-14 9-23 25-24-1 15-9 24-25 24Z"
+    fill="#a8c66c"
+  />
+  <path d="M20 48c2-12 8-19 20-24" fill="none" stroke="#f7f5ee" stroke-linecap="round" stroke-width="3" />
+</svg>

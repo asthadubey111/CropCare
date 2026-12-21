@@ -1,0 +1,47 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+client/dist/
+server/dist/
+coverage/
+
+# local configuration and secrets
+.env
+.env.local
+.env.*.local
+client/.env.local
+service-account*.json
+
+# local data (memory-backend uploads)
+.data/
+server/.data/
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# logs
+*.log
+npm-debug.log*
+.firebase/
+
+# desktop packaging output
+desktop/dist/
+desktop/release/
+
+# Android/Gradle build output (native project sources live in android/)
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/**/*.iml
+android/.idea/
+*.exe
+*.apk
+'n*.exe'n*.apk

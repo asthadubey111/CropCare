@@ -1,0 +1,40 @@
+# Dependencies and build output are recreated inside the image.
+node_modules
+**/node_modules
+dist
+**/dist
+coverage
+**/coverage
+
+# Local state, secrets and logs
+.data
+**/.data
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+service-account*.json
+
+# Packaged apps, native shells and generated icons are not part of the image
+# build context.
+desktop/release
+desktop/dist
+desktop/build
+android
+setup
+assets
+resources
+scripts
+
+# Repository/tooling files that are not needed to build the image
+.git
+.gitignore
+.github
+.vscode
+.idea
+firestore.rules
+firestore.indexes.json
+firebase.json
+cloudbuild.yaml
+README.md

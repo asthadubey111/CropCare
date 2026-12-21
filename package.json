@@ -1,0 +1,51 @@
+{
+  "name": "cropcare-insight",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Explainable crop-health decision support for small and marginal farmers.",
+  "workspaces": [
+    "shared",
+    "server",
+    "client",
+    "desktop"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm run dev -w @cropcare/server\" \"npm run dev -w @cropcare/client\"",
+    "dev:server": "npm run dev -w @cropcare/server",
+    "dev:client": "npm run dev -w @cropcare/client",
+    "build": "npm run build -w @cropcare/client && npm run build -w @cropcare/server",
+    "start": "npm run start -w @cropcare/server",
+    "test": "npm run test -w @cropcare/server",
+    "typecheck": "npm run typecheck -w @cropcare/shared && npm run typecheck -w @cropcare/server && npm run typecheck -w @cropcare/client && npm run typecheck -w @cropcare/desktop",
+    "desktop": "npm run build -w @cropcare/client && npm run build -w @cropcare/desktop && npm run start -w @cropcare/desktop",
+    "build:desktop": "npm run build -w @cropcare/client && npm run dist -w @cropcare/desktop",
+    "android:sync": "npm run build -w @cropcare/client && node node_modules/@capacitor/cli/bin/capacitor sync android",
+    "build:android": "node scripts/build-android.mjs",
+    "setup:assemble": "node scripts/assemble-setup.mjs",
+    "build:setup": "npm run build:desktop && npm run build:android && npm run setup:assemble",
+    "serve:lan": "node scripts/serve-lan.mjs",
+    "assets:generate": "node scripts/generate-assets.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "concurrently": "^9.1.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6"
+  },
+  "allowScripts": {
+    "electron-winstaller@5.4.0": true,
+    "protobufjs@7.6.6": true,
+    "esbuild@0.24.2": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,70 @@
+# Cloud Build pipeline: build the container, push it to Artifact Registry and
+# deploy it to Cloud Run.
+#
+# One-time setup (see README "Deploy to Cloud Run"):
+#   - Artifact Registry repository:  ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}
+#   - Runtime service account:       cropcare-run@$PROJECT_ID.iam.gserviceaccount.com
+#   - Secret Manager secret:         cropcare-jwt-secret (>= 32 characters)
+#   - Firestore (native) database and a private Cloud Storage bucket (`_BUCKET`)
+#
+# Submit with:
+#   gcloud builds submit --config cloudbuild.yaml \
+#     --substitutions=_BUCKET=my-unique-bucket
+#
+# The image is tagged with the immutable Cloud Build id and `latest`.
+#
+# CORS: no CORS_ORIGINS is set here, so the server's default allow-list applies.
+# It includes https://localhost, http://localhost and capacitor://localhost so
+# the Android app can call this Cloud Run URL. If you add CORS_ORIGINS here,
+# keep those origins in the list.
+
+substitutions:
+  _REGION: asia-south1
+  _SERVICE: cropcare-insight
+  _REPO: cropcare
+  _BUCKET: cropcare-insight-images
+
+steps:
+  - id: build-image
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --tag=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$BUILD_ID
+      - --tag=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:latest
+      - .
+
+  - id: push-image
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}
+
+  - id: deploy-cloud-run
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$BUILD_ID
+      - --region=${_REGION}
+      - --platform=managed
+      - --allow-unauthenticated
+      - --port=8080
+      - --service-account=cropcare-run@$PROJECT_ID.iam.gserviceaccount.com
+      - --set-env-vars=NODE_ENV=production,DATA_BACKEND=firestore,STORAGE_BACKEND=gcs,GCP_PROJECT_ID=$PROJECT_ID,STORAGE_BUCKET=${_BUCKET},SEED_DEMO=false,LOG_LEVEL=info
+      - --set-secrets=JWT_SECRET=cropcare-jwt-secret:latest
+      - --memory=512Mi
+      - --cpu=1
+      - --min-instances=0
+      - --max-instances=10
+      - --concurrency=80
+      - --timeout=60
+      - --labels=app=cropcare-insight,managed-by=cloudbuild
+      - --quiet
+
+timeout: 1200s
+
+options:
+  logging: CLOUD_LOGGING_ONLY

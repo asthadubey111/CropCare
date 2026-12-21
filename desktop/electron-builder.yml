@@ -1,0 +1,37 @@
+appId: local.cropcare.insight
+electronVersion: 45.8.2
+productName: CropCare Insight
+copyright: Copyright © 2026 CropCare Insight
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - package.json
+extraResources:
+  - from: ../client/dist
+    to: client
+    filter:
+      - '**/*'
+asar: true
+compression: normal
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: CropCare-Insight-Setup-${version}-x64.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CropCare Insight
+  uninstallDisplayName: CropCare Insight
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico

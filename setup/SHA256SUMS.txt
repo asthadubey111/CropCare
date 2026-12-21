@@ -1,0 +1,2 @@
+56dd70b76acdd7f1b45c9069ef046f75978ed77178893e2087da4cfa2b7bbf61  CropCare-Insight-Setup-0.1.0-x64.exe
+4e51d544b8013f41af888ec54224ec831d6450e096035a5010aa6313f17a5c08  CropCare-Insight-0.1.0-android.apk

@@ -1,0 +1,15 @@
+{
+  "name": "@cropcare/desktop",
+  "productName": "CropCare Insight",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CropCare Insight desktop app: Electron shell around the embedded API and web client.",
+  "author": "CropCare Insight",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder --win nsis --x64 --config electron-builder.yml"
+  }
+}
